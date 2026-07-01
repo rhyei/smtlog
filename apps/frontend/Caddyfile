@@ -1,0 +1,12 @@
+:80 {
+	root * /srv
+
+	handle /api/* {
+		reverse_proxy {env.API_URL}
+	}
+
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}

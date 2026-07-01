@@ -1,0 +1,28 @@
+import { z } from 'zod'
+import {
+  smtLineBoardValidator,
+  smtLineCommentValidator,
+  smtLineFirstMPcbValidator,
+  smtLineFirstPcbValidator,
+  smtLineLastMPcbValidator,
+  smtLineLastPcbValidator,
+  smtLinePcbSideValidator,
+  smtLineSegmentsCountValidator,
+  smtLineTimeEndValidator,
+  smtLineTimeStartValidator,
+} from '@/shared'
+
+export const CreateSMTLineSchema = z.object({
+  board: smtLineBoardValidator,
+  comment: smtLineCommentValidator,
+  timeStart: smtLineTimeStartValidator,
+  timeEnd: smtLineTimeEndValidator,
+  firstMPcb: smtLineFirstMPcbValidator,
+  firstPcb: smtLineFirstPcbValidator,
+  lastMPcb: smtLineLastMPcbValidator,
+  lastPcb: smtLineLastPcbValidator,
+  pcbSide: smtLinePcbSideValidator,
+  segmentsCount: smtLineSegmentsCountValidator,
+})
+
+export type CreateSMTLineData = z.infer<typeof CreateSMTLineSchema>
